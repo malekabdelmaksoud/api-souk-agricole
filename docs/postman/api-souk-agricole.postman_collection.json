@@ -1,0 +1,368 @@
+{
+	"info": {
+		"_postman_id": "e7f4b2c1-8d3a-4b92-a811-56f7a9c80112",
+		"name": "api-souk-agricole",
+		"description": "Collection Postman v2.1 pour l'API REST Souk Agricole (Laravel 13 + Sanctum).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentification",
+			"item": [
+				{
+					"name": "Login (agriculteur 1)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201 || pm.response.code === 200) {",
+									"    const json = pm.response.json();",
+									"    if (json.token) {",
+									"        pm.collectionVariables.set('token', json.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"agriculteur1@example.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Login invalide (422)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"agriculteur1@example.com\",\n    \"password\": \"mauvais-mot-de-passe\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"logout"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Produits (lecture seule)",
+			"item": [
+				{
+					"name": "Liste des produits",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produits",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produits"
+							]
+						}
+					}
+				},
+				{
+					"name": "Détail d'un produit",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produits/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produits",
+								"1"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Annonces",
+			"item": [
+				{
+					"name": "Liste des annonces",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/annonces",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"annonces"
+							]
+						}
+					}
+				},
+				{
+					"name": "Filtrer les annonces par produit",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/annonces?produit=olives",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"annonces"
+							],
+							"query": [
+								{
+									"key": "produit",
+									"value": "olives"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Détail d'une annonce",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/annonces/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"annonces",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Créer une annonce",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"produit_id\": 1,\n    \"titre\": \"Huile d'olive Chemlali vierge extra\",\n    \"description\": \"Première pression à froid, récolte fraîche de Sfax.\",\n    \"prix\": 26,\n    \"quantite\": 120,\n    \"unite\": \"litre\",\n    \"disponible\": true,\n    \"date_recolte\": \"2026-11-25\",\n    \"regions\": [1, 3]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/annonces",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"annonces"
+							]
+						}
+					}
+				},
+				{
+					"name": "Modifier une annonce",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"prix\": 24,\n    \"quantite\": 90\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/annonces/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"annonces",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Supprimer une annonce",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/annonces/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"annonces",
+								"1"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
